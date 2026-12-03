@@ -1,4 +1,5 @@
 import math
+from importlib.metadata import version
 
 import numpy as np
 import pytest
@@ -13,7 +14,9 @@ def _data(T=3000, seed=0):
 
 
 def test_versions():
-    assert __version__ == "0.4.0" and ALGORITHM_VERSION == "LEBRE v0.55" and CORE_ALGORITHM_VERSION == "LEBRE v0.52-r1"
+    assert __version__ == version("lebre")
+    assert ALGORITHM_VERSION == "LEBRE v0.55"
+    assert CORE_ALGORITHM_VERSION == "LEBRE v0.52-r1"
 
 
 def test_predict_observe_equals_step():
