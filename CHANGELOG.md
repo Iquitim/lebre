@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+Metadata-only release. Corrects the distribution summary and research DOI to identify **LEBRE v0.55**,
+which 0.4.0 already implemented. Aligns the citation and installation notes with the package version.
+No changes to forecasting, state format, public API (except the version string), or dependencies.
+
 ## 0.4.0 — 2026-10-17
 
 Implements **LEBRE v0.55** (canonical configuration), promoted on 2026-10-17 by a pre-registered binding rule in the

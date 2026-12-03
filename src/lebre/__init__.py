@@ -14,7 +14,7 @@ from .full import Lebre
 from .model import Event, Forecast
 from .model import Lebre as LebreCore
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 ALGORITHM_VERSION = "LEBRE v0.55"
 CORE_ALGORITHM_VERSION = "LEBRE v0.52-r1"
 

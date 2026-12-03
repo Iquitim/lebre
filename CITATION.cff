@@ -1,10 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the LEBRE research record it implements."
+message: "Please cite the package version you used and the LEBRE research record it implements."
 type: software
 title: "lebre: online forecasting with statistically tested structural changes"
-version: "0.4.0"
-doi: "10.5281/zenodo.23443352"
-date-released: "2026-10-17"
+version: "0.4.1"
 authors:
   - family-names: "Lima"
     given-names: "Silvano"
