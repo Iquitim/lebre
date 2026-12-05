@@ -16,6 +16,31 @@ import numpy as np
 from ._engine import ChangeEngine
 from ._memory import Memory, MemoryW
 
+def _bounded_square(error, scale):
+    """Squared, clipped normalized loss without overflowing an intermediate."""
+    a, b = abs(float(error)), float(scale)
+    if not math.isfinite(a) or not math.isfinite(b) or b <= 0.0 or a >= b:
+        return 1.0
+    d, n = b * b, a * a
+    return a ** 2 / d if 0.0 < d < math.inf and (n > 0.0 or a == 0.0) else (a / b) ** 2
+
+
+def _screen_component(xy, xx, yy):
+    """Evaluate xy²/(xx·yy+1e-12), retaining the usual arithmetic when representable."""
+    a, b, c = float(xy), float(xx), float(yy)
+    n, d = a * a, b * c + 1e-12
+    if b >= 0.0 and c >= 0.0 and n < math.inf and d < math.inf:
+        r = n / d
+        if r < math.inf:
+            return r
+    if not (math.isfinite(a) and math.isfinite(b) and math.isfinite(c) and b >= 0.0 and c >= 0.0):
+        return 0.0
+    norm = math.hypot(math.sqrt(b) * math.sqrt(c), 1e-6)
+    r = a / norm
+    r2 = r * r
+    return r2 if math.isfinite(r2) else 0.0
+
+
 POLES = (0.8, 0.95)
 BANDS = ((1, 1), (2, 3), (4, 7), (8, 15), (16, 31))
 
@@ -195,13 +220,13 @@ class Core:
             floor = SCALE_FLOOR * math.sqrt(max(self.y_sv, 0.0)) if self.t >= 200 else 0.0
             B = CLIP_K * max(self.sigr, floor)
             self.fp["control"] += 8
-            lf = min(er * er / (B * B), 1.0)
+            lf = _bounded_square(er, B)
             res = y - s
             if learn:
                 for ex, g, back in zip(self.engine.slots, outs, rrs):
                     ex.k += 1
                     if ex.k > CHAL_WARM or not ex.add_key:
-                        ex.observe(lf - min((y - g) ** 2 / (B * B), 1.0) - ex.eps)
+                        ex.observe(lf - _bounded_square(y - g, B) - ex.eps)
                     if ex.add_key:                                   # RLS on the residual the change would explain
                         rr = res + back
                         if ex.add_key[0] == "in" and ex.k <= PEAK_UNTIL:
@@ -341,13 +366,12 @@ class Core:
         k = SCREEN_W / (2 - SCREEN_W)
         if key[0] == "split":
             st = self.sp.get(key)
-            return 0.0 if st is None else st[0] ** 2 / (st[1] * st[2] + 1e-12) / k
+            return 0.0 if st is None else _screen_component(*st) / k
         if key[0] == "in":
             i = key[1]
-            c2 = self.sc_xy[:, i] ** 2 / (self.sc_xx[:, i] * self.sc_yy[i] + 1e-12)
-        else:
-            c2 = self.sr_xy ** 2 / (self.sr_xx * self.sr_yy + 1e-12)
-        return float(c2.sum()) / k
+            xy, xx, yy = self.sc_xy[:, i], self.sc_xx[:, i], self.sc_yy[i]
+            return sum(_screen_component(a, b, yy) for a, b in zip(xy, xx)) / k
+        return sum(_screen_component(a, b, self.sr_yy) for a, b in zip(self.sr_xy, self.sr_xx)) / k
 
     # ---------------- lifecycle
     @staticmethod

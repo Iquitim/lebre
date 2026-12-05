@@ -6,9 +6,9 @@
 
 Online one-step-ahead forecasting for a target driven by exogenous inputs, with **statistically tested structural changes**, a **precision expert** and a **trivial-reference starting point**, at a fixed cost of a few hundred to under two thousand floating-point operations per step.
 
-`lebre 0.4.1` is a metadata-only revision of `lebre 0.4.0`. Both implement **LEBRE v0.55**, the research version promoted on 2026-10-17 by a pre-registered binding rule. The research record (code, pre-registrations, evaluations, external comparison, self-contained specification) is https://doi.org/10.5281/zenodo.23443154 (repository: https://github.com/Iquitim/lebre-research) (specification: `docs/architecture/pdf/LEBRE_ARCHITECTURE_v0.55_SPEC_EN.pdf`).
+`lebre 0.4.2` is a numerical-robustness maintenance release of **LEBRE v0.55**, the research version promoted on 2026-10-17 by a pre-registered binding rule. The research record (code, pre-registrations, evaluations, external comparison, self-contained specification) is https://doi.org/10.5281/zenodo.23443154 (repository: https://github.com/Iquitim/lebre-research) (specification: `docs/architecture/pdf/LEBRE_ARCHITECTURE_v0.55_SPEC_EN.pdf`).
 
-The package reproduces the promoted research code **bit for bit in the reference environment** (Windows, CPython 3.11, NumPy 2.2.5), checked against references generated from that code. On other platforms and NumPy versions, floating-point rounding differs in the last bits: the regression tests then require identical decisions and forecasts equal within 1e-9 of their scale.
+The regression suite checks the package against the promoted research code **bit for bit in the reference environment** (Windows, CPython 3.11, NumPy 2.2.5), checked against references generated from that code. On other platforms and NumPy versions, floating-point rounding differs in the last bits: the regression tests then require identical decisions and forecasts equal within 1e-9 of their scale.
 
 ```bash
 pip install lebre            # Latest published release
@@ -78,5 +78,5 @@ Apache-2.0.
 If you use the library, please cite the research record it implements and the library version you used (see `CITATION.cff`):
 
 - research record of LEBRE v0.55: https://doi.org/10.5281/zenodo.23443154 (repository: https://github.com/Iquitim/lebre-research);
-- for `lebre 0.4.1`, cite the package version using [CITATION.cff](https://github.com/Iquitim/lebre/blob/main/CITATION.cff) and use the research DOI above for the architecture; the version-specific DOI below for 0.4.0 does not identify 0.4.1;
+- for `lebre 0.4.2` or `lebre 0.4.1`, cite the package version using [CITATION.cff](https://github.com/Iquitim/lebre/blob/main/CITATION.cff) and use the research DOI above for the architecture; the version-specific DOI below for 0.4.0 does not identify later maintenance releases;
 - `lebre 0.4.0`: https://doi.org/10.5281/zenodo.23443352; `lebre 0.3.0`: https://doi.org/10.5281/zenodo.23376599; `lebre 0.2.0`: https://doi.org/10.5281/zenodo.23282624; `lebre 0.1.0`: https://doi.org/10.5281/zenodo.23073984; `10.5281/zenodo.23073983` resolves to the latest version of the library.
