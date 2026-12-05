@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.2
+
+Maintenance release of **LEBRE v0.55**. Avoid overflow in intermediate arithmetic when ranking structural
+candidates and computing clipped losses at extreme scales. No change to dependencies, public forecasting API
+(except the version string), checkpoint format, or research architecture. No experimental v0.56 changes.
+
+Regression checks against 0.4.1 preserved point predictions, prediction intervals, and structural event logs
+across 332,176 steps on 20 series, while eliminating 112 reproduced numerical warnings.
+
 ## 0.4.1
 
 Metadata-only release. Corrects the distribution summary and research DOI to identify **LEBRE v0.55**,
