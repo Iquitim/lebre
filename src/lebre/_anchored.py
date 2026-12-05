@@ -25,7 +25,7 @@ import math
 import numpy as np
 
 from ._core import (ALPHA_COV, BANDS, CHAL_WARM, CLIP_K, CLIP_X, DECIDE_EVERY, ETA, EVERY, GAMMA_Q, LAM, MU, OUT_MARGIN,
-                    OUT_RHO, PEAK_UNTIL, POLES, SCALE_FLOOR, SCREEN_EVERY, SCREEN_W, halves)
+                    OUT_RHO, PEAK_UNTIL, POLES, SCALE_FLOOR, SCREEN_EVERY, SCREEN_W, _bounded_square, halves)
 from ._removal import TriggeredRemovalCheapCore
 from ._screening import EQ_EVERY
 
@@ -138,9 +138,9 @@ class AnchoredMixin:
             if learn:
                 for j, (ex, g, back) in enumerate(zip(self.engine.slots, outs, rrs)):
                     ex.k += 1
-                    lfx = min((y - refs[j]) ** 2 / (B * B), 1.0)
+                    lfx = _bounded_square(y - refs[j], B)
                     if ex.k > CHAL_WARM or not ex.add_key:
-                        ex.observe(lfx - min((y - g) ** 2 / (B * B), 1.0) - ex.eps)
+                        ex.observe(lfx - _bounded_square(y - g, B) - ex.eps)
                     if ex.add_key:                                   # RLS on the residual the change would explain
                         rr = (y - refs[j]) + back
                         if ex.add_key[0] == "in" and ex.k <= PEAK_UNTIL:

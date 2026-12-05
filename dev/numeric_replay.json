@@ -1,0 +1,253 @@
+{
+  "effect_vanishes": {
+    "steps": 30000,
+    "point_sha256": "41b7fbd4f0f29521517bbd16505791433e7f723f90989e740b9276d389d38b20",
+    "interval_sha256": "fc49bd673fe109633a8101c68a6a057d3083d86a2de0ee33206df5f79db06532",
+    "structural_events": 48,
+    "structure": [
+      "x1"
+    ],
+    "analytical_flops": 689.793743333332,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "hourly_gaps": {
+    "steps": 20000,
+    "point_sha256": "fa5eedf73d68d6aff3671b49c2446b624d1ce691716da1326671049b097e8955",
+    "interval_sha256": "ca36d1301c342f741a592a181d86b3c91eecef924c71f2003415d0da23da87fb",
+    "structural_events": 45,
+    "structure": [
+      "x0",
+      "own_past",
+      "residual_state"
+    ],
+    "analytical_flops": 741.3276899999996,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "integrated_with_decoys": {
+    "steps": 9000,
+    "point_sha256": "c7277a26836519a60b877ecd6168c94dd3693fe7ff3f75c6b719d1f8f5d75147",
+    "interval_sha256": "eba34dcd5d4a9e0300694139f29e1c5ab86df146099a278598bb5fa109a162cd",
+    "structural_events": 24,
+    "structure": [
+      "x0",
+      "own_past"
+    ],
+    "analytical_flops": 1230.6883333333342,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "integrated_with_input": {
+    "steps": 9000,
+    "point_sha256": "6c99fe596b08b4d3028cc7d2c38ed6e4e29d9fed34d2447c8c47a090353bb203",
+    "interval_sha256": "78b908df11e6cc1412667d380fceb601798edde14fd84990502a201442c96f23",
+    "structural_events": 25,
+    "structure": [
+      "x0",
+      "own_past"
+    ],
+    "analytical_flops": 810.9112666666673,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "joint_dynamics": {
+    "steps": 12000,
+    "point_sha256": "ad6193e63d454a8f5c1173ca5b144e73fa928c0c52a2ccdf60a20b6b02654456",
+    "interval_sha256": "af620abef3e29d9f446d24038b615d60499d626e04136b062e466267bb089547",
+    "structural_events": 39,
+    "structure": [
+      "x0",
+      "x1",
+      "own_past"
+    ],
+    "analytical_flops": 1391.1411833333323,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "lag_and_band": {
+    "steps": 20000,
+    "point_sha256": "69587e53c29903671351a75037d4e4b4b416b090280fa3b4d8bd418017bcbf80",
+    "interval_sha256": "8a78b5a9ea80cd4189c1024c364e9fb435d5007b0b103a4cb04a63e577731784",
+    "structural_events": 43,
+    "structure": [
+      "x0",
+      "x1"
+    ],
+    "analytical_flops": 733.0584450000016,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "late_joint_dynamics": {
+    "steps": 16000,
+    "point_sha256": "8bf70c82099deba93961fc8d7a406e4e607d927544b0019490cd26f4db8e001c",
+    "interval_sha256": "fe94ce088d24f6280e76d6e10c7db46ad822181337fe2b7ebe876b395f61297d",
+    "structural_events": 32,
+    "structure": [
+      "x0",
+      "own_past"
+    ],
+    "analytical_flops": 782.6588500000014,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "many_inputs": {
+    "steps": 30000,
+    "point_sha256": "b61fd3bb87222a9a86fe956270089df09c51b8d41dc72d7e8b0e8d8c9ffe5379",
+    "interval_sha256": "5a95a32ef982df364a084ed053238dc991ae5e74460d6e8a0e4c5a4403d96efc",
+    "structural_events": 97,
+    "structure": [
+      "x0",
+      "x1",
+      "x2",
+      "x4"
+    ],
+    "analytical_flops": 1398.6463266666694,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "many_inputs_equivalents": {
+    "steps": 9000,
+    "point_sha256": "62c2c75dbf72ab47fdadda3149b0b7e6577832ae728c907e32f5f36eb780502c",
+    "interval_sha256": "6719698e4d4a055a2c33a937fe37348c5f8626cd113bde8e74f94cc677a25828",
+    "structural_events": 17,
+    "structure": [
+      "x1",
+      "x12"
+    ],
+    "analytical_flops": 2665.7142444444453,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "opposite_lags": {
+    "steps": 25000,
+    "point_sha256": "6e2fd5f0ecd6c3bb04a401cc515664bba4cad86a9210d7fda96a44f577c16547",
+    "interval_sha256": "77cbca5f474609289733689d8ff5301edeb8d99e3d24937edbfbde7f79992643",
+    "structural_events": 49,
+    "structure": [
+      "x0",
+      "own_past"
+    ],
+    "analytical_flops": 709.1185760000003,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "random_walk_level": {
+    "steps": 8000,
+    "point_sha256": "3db85933fda98e62592e341339ef787094004e370f6ccf9e91d09c29cef74b10",
+    "interval_sha256": "9ef2c896ad7d42c2254b3a74745f0308eecea8672e436f2091f14e81f3f98bc2",
+    "structural_events": 12,
+    "structure": [
+      "own_past"
+    ],
+    "analytical_flops": 746.3556750000007,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "random_walk_wandering_inputs": {
+    "steps": 9000,
+    "point_sha256": "aaac21a67b236b249e44475b449ad03b1fc61a71425e4b354eb96191a9bccd8c",
+    "interval_sha256": "22521c87f61d98bf8a7f24f148551760a56141602a8106d0c1b250a63bf55921",
+    "structural_events": 17,
+    "structure": [
+      "own_past",
+      "residual_state"
+    ],
+    "analytical_flops": 872.3259666666677,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "regime_change": {
+    "steps": 40000,
+    "point_sha256": "dc47139844634a0ca6bdcb3d0191d46f3bffb6a480a951542e6f44687a5373f7",
+    "interval_sha256": "9fa833241db4e29a72b845107503faa9eaf2164d451c24dfa3e3e83751a81eec",
+    "structural_events": 141,
+    "structure": [
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+    ],
+    "analytical_flops": 1272.510325000004,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "relation_vanishes": {
+    "steps": 16000,
+    "point_sha256": "dea2b2fb0cb857d5656ae6bc87eac6f1f072a21b49c0958c7bbfe3f132aa3822",
+    "interval_sha256": "ff94b0117b71844c4239535ca8751dba19f8ba0ea25cc2477038a1b3298a0d3f",
+    "structural_events": 32,
+    "structure": [
+      "x2"
+    ],
+    "analytical_flops": 795.1536124999993,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "returns_zero": {
+    "steps": 6000,
+    "point_sha256": "6b1d2851ca1d5a2fb8fee7c0148aa2570fff0ccc05be4d24f7382fe42d738da4",
+    "interval_sha256": "a8f0081eb4c27ba8c33cbb4742f566859ce9a9b44ab2ae87b1e2f16cf826f43e",
+    "structural_events": 2,
+    "structure": [],
+    "analytical_flops": 628.2925,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "short_null": {
+    "steps": 3000,
+    "point_sha256": "f8938fa6e0ab82303fbf9e38e4185931f0ce203eefe0b38526028b37ef44b98a",
+    "interval_sha256": "23f2781af5e5330b465582ba20be8c16e3dbc87e60f746922c4792efef72d5c8",
+    "structural_events": 3,
+    "structure": [],
+    "analytical_flops": 485.7762,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "chilledwater_Eagle_food_Jennifer": {
+    "steps": 17544,
+    "point_sha256": "6fca3fc0c6ee7bfadcac50707a3a2fc0877b8782dc4aadbd534e2a1a38f522c7",
+    "interval_sha256": "5b13442e92e05663bde4f18ef83d79365837a4078c3aa4144010b97fc2b445e0",
+    "structural_events": 14,
+    "structure": [],
+    "analytical_flops": 641.8859667122663,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "chilledwater_Eagle_office_Elias": {
+    "steps": 17544,
+    "point_sha256": "1b2bd19a8070276f52be5145b9bb1518a3fc2b7560088263d319e391345c708d",
+    "interval_sha256": "8db40a6e115956c58a35fe88d3459f539553fea32bb56c85bcff60f355419189",
+    "structural_events": 10,
+    "structure": [],
+    "analytical_flops": 726.1902986776106,
+    "warnings_before": {
+      "_core.py: overflow encountered in square": 9,
+      "_core.py: overflow encountered in multiply": 94,
+      "_core.py: invalid value encountered in divide": 9
+    },
+    "warnings_after": {}
+  },
+  "chilledwater_Eagle_office_Norbert": {
+    "steps": 17544,
+    "point_sha256": "4c652c17a918ca9aa24a891310c2797ab6b58cfc20ba58bcb21d721c1ab8dacc",
+    "interval_sha256": "b6c369232f68f9d7413025d0d3e427762c0b3f6bdcff4b11e279d9422a917d6c",
+    "structural_events": 23,
+    "structure": [],
+    "analytical_flops": 744.0585613315093,
+    "warnings_before": {},
+    "warnings_after": {}
+  },
+  "chilledwater_Eagle_office_Yadira": {
+    "steps": 17544,
+    "point_sha256": "a00bf5bc3f0b0d802443cefd6d0228e2bd6771a7bfad75405acfcfbb4bcfccbd",
+    "interval_sha256": "83465103e758a1b6cfd423313149459ecbe7e2753b2ac885de61584ca5cbd0da",
+    "structural_events": 29,
+    "structure": [
+      "x0"
+    ],
+    "analytical_flops": 673.7043775649781,
+    "warnings_before": {},
+    "warnings_after": {}
+  }
+}
